@@ -1,4 +1,4 @@
-import { Page } from '@playwright/test';
+import { expect } from '@playwright/test';
 import { loginLocators } from '../locators/loginLocators.js';
 import { loginData } from '../utils/testData.js';
 
@@ -20,20 +20,25 @@ export class LoginPage {
     /** Open the login page using the base URL from testData. */
     async navigateToLoginPage() {
         await this.page.goto(loginData.baseUrl);
+        await expect(this.page).toHaveURL(loginData.baseUrl);
+        await expect(this.loginButton).toBeVisible();
     }
 
     /** Type the username into the Username field. */
     async enterUsername(username) {
         await this.username.fill(username);
+        await expect(this.username).toHaveValue(username);
     }
 
     /** Type the password into the Password field. */
     async enterPassword(password) {
         await this.password.fill(password);
+        await expect(this.password).toHaveValue(password);
     }
 
     /** Click the Login button. */
     async clickLoginButton() {
+        await expect(this.loginButton).toBeEnabled();
         await this.loginButton.click();
     }
 
