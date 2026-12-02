@@ -1,0 +1,20 @@
+export const addToCartLocators = {
+    addToCartButton: '#add-to-cart-sauce-labs-backpack',
+    removeButton: '#remove-sauce-labs-backpack',
+    shoppingCartLink: '[data-test="shopping-cart-link"]',
+    shoppingCartBadge: '[data-test="shopping-cart-badge"]',
+    cartItem: '[data-test="inventory-item"]',
+    cartItemName: '[data-test="inventory-item-name"]',
+    cartItemPrice: '[data-test="inventory-item-price"]',
+    continueShoppingButton: '#continue-shopping',
+    checkoutButton: '#checkout',
+    firstNameInput: '#first-name',
+    lastNameInput: '#last-name',
+    postalCodeInput: '#postal-code',
+    continueButton: '#continue',
+    errorMessage: '[data-test="error"]',
+    totalLabel: '[data-test="total-label"]',
+    finishButton: '#finish',
+    orderConfirmationHeader: '[data-test="complete-header"]',
+    backHomeButton: '#back-to-products'
+}

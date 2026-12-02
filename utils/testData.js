@@ -3,3 +3,9 @@ export const loginData = {
     validPassword: 'secret_sauce',
     baseUrl: 'https://www.saucedemo.com/'
 }
+
+export const checkoutData = {
+    firstName: 'Omkar',
+    lastName: 'Madav',
+    postalCode: '400001'
+}

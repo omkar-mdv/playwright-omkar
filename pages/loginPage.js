@@ -1,9 +1,14 @@
-
+import { Page } from '@playwright/test';
 import { loginLocators } from '../locators/loginLocators.js';
 import { loginData } from '../utils/testData.js';
 
+/**
+ * Login page (https://www.saucedemo.com/).
+ * Opens the site and logs in with a username and password.
+ */
 export class LoginPage {
 
+    /** Save the page and set up the login page locators. */
     constructor(page) {
         this.page = page;
 
@@ -12,22 +17,27 @@ export class LoginPage {
         this.loginButton = page.locator(loginLocators.loginButton);
     }
 
+    /** Open the login page using the base URL from testData. */
     async navigateToLoginPage() {
         await this.page.goto(loginData.baseUrl);
     }
 
+    /** Type the username into the Username field. */
     async enterUsername(username) {
         await this.username.fill(username);
     }
 
+    /** Type the password into the Password field. */
     async enterPassword(password) {
         await this.password.fill(password);
     }
 
+    /** Click the Login button. */
     async clickLoginButton() {
         await this.loginButton.click();
     }
 
+    /** Full login: enter username and password, then click Login. */
     async login(username, password) {
         await this.enterUsername(username);
         await this.enterPassword(password);
