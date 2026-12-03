@@ -7,7 +7,11 @@ import { AxisSignupPage } from '../pages/axisSignupPage.js';
 import { AxisLoginPage } from '../pages/axisLoginPage.js';
 import { axisData } from '../utils/testData.js';
 
-// Email and mobile number must be unique for every run
+/**
+ * Build sign up details from axisData.signup with a unique email and mobile number
+ * (both must be unique for every run, so they come from the current timestamp).
+ * @returns {object} User details for AxisSignupPage.signup().
+ */
 function createNewUser() {
     const id = Date.now();
     return {

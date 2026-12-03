@@ -1,3 +1,8 @@
+/**
+ * Practice: <select> dropdowns.
+ * Select by label, value and index, then read and print every option.
+ * Site: https://freelance-learn-automation.vercel.app/signup
+ */
 const { test, expect } = require('@playwright/test');
 
 test('Dropdown Test', async ({ page }) => {

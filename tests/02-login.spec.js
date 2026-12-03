@@ -1,3 +1,7 @@
+/**
+ * Practice: Axis RemitMoney (QA) login without page objects.
+ * Logs in with email, password and OTP from test-data/loginData.js and checks the dashboard opens.
+ */
 const { test, expect } = require('@playwright/test');
 const loginData = require('../test-data/loginData');
 

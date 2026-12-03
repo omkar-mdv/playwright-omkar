@@ -1,3 +1,7 @@
+/**
+ * Practice: file upload with setInputFiles().
+ * Single file and multiple files. Files are read from the ./uploads folder.
+ */
 const { test, expect } = require('@playwright/test');
 
 // Test 1: Upload a single file

@@ -1,3 +1,8 @@
+/**
+ * Practice: iframes with frameLocator().
+ * Type into a single iframe, and into an iframe nested inside another iframe.
+ * Site: https://demo.automationtesting.in/Frames.html
+ */
 const { test, expect } = require('@playwright/test');
 
 test('Handle Single iFrame', async ({ page }) => {

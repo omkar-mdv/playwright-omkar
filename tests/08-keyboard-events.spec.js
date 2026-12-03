@@ -1,3 +1,7 @@
+/**
+ * Practice: keyboard events on the Google search box.
+ * Shortcuts (select all, copy, paste) and selecting text with Shift + arrow keys.
+ */
 const { test, expect } = require('@playwright/test');
 
 // Test 1: Copy, paste and keyboard shortcuts

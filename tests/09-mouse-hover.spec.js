@@ -1,3 +1,8 @@
+/**
+ * Practice: mouse hover.
+ * Logs in, hovers over "Manage" to open the submenu and clicks "Manage Courses".
+ * Site: https://freelance-learn-automation.vercel.app
+ */
 const { test, expect } = require('@playwright/test');
 
 test('Mouse Hover', async ({ page }) => {

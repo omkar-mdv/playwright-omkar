@@ -1,3 +1,8 @@
+/**
+ * Practice: Google search auto-suggestions.
+ * Pick a suggestion with the arrow keys, or loop over the suggestions and click one by its text.
+ * Note: test 2 uses test.only, so only it runs from this file.
+ */
 const { test, expect } = require('@playwright/test');
 
 // Test 1: Navigate Google suggestions using keyboard

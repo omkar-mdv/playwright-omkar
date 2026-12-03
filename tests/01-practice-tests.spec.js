@@ -1,3 +1,8 @@
+/**
+ * Practice: OrangeHRM login page.
+ * Valid login + logout (using test.step), invalid password error, and Forgot Password link.
+ * Site: https://opensource-demo.orangehrmlive.com
+ */
 const { test, expect } = require('@playwright/test');
 
 

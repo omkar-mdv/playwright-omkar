@@ -1,3 +1,8 @@
+/**
+ * Practice: JavaScript dialogs (alert, confirm, prompt).
+ * Each test registers a page.on("dialog") handler before clicking the button that opens the dialog.
+ * Site: https://the-internet.herokuapp.com/javascript_alerts
+ */
 const { test, expect } = require('@playwright/test');
 
 // Test 1: Handle JavaScript Alert

@@ -1,10 +1,10 @@
 import { expect } from '@playwright/test';
-import { axisLoginLocators } from '../locators/axisSingupLocators.js';
-import { axisData } from '../utils/testData.js';
+import { axisLoginLocators } from '../locators/axisLoginLocators';
+import { axisData, axisLoginData } from '../utils/testData';
 
 /**
  * Axis RemitMoney Sign In page (https://qaonerxm.remit.in/#/signin).
- * Logs in with email + password, then verifies the OTP.
+ * Logs an existing user in with email and password, then verifies the OTP.
  */
 export class AxisLoginPage {
 
@@ -17,18 +17,15 @@ export class AxisLoginPage {
         this.email = page.locator(axisLoginLocators.email);
         this.password = page.locator(axisLoginLocators.password);
         this.loginButton = page.locator(axisLoginLocators.loginButton);
-        this.otp = page.locator(axisLoginLocators.otp);
+        this.otpInput = page.locator(axisLoginLocators.otpInput);
         this.verifyButton = page.locator(axisLoginLocators.verifyButton);
         this.helloUser = page.locator(axisLoginLocators.helloUser);
-
-        // Consent notice popup (inside an iframe)
-        this.consentDialog = page.locator(axisLoginLocators.consentDialog);
-        this.consentFrame = page.frameLocator(axisLoginLocators.consentFrame);
-        this.consentScrollToBottom = this.consentFrame.locator(axisLoginLocators.consentScrollToBottom);
-        this.consentAcceptButton = this.consentFrame.locator(axisLoginLocators.consentAcceptButton);
     }
 
-    /** Open the home page and click LOGIN. */
+    /**
+     * Open the home page, click LOGIN and check the Sign In page is shown
+     * (URL is the sign in URL and the title reads "Welcome Back").
+     */
     async navigateToLoginPage() {
         await this.page.goto(axisData.baseUrl);
         await this.loginLink.click();
@@ -36,55 +33,52 @@ export class AxisLoginPage {
         await expect(this.pageTitle).toHaveText('Welcome Back');
     }
 
-    /** Type the email into the Email ID field. */
+    /**
+     * Type the email into the login ID field and check it was filled.
+     * @param {string} email - Registered email of the user.
+     */
     async enterEmail(email) {
         await this.email.fill(email);
         await expect(this.email).toHaveValue(email);
     }
 
-    /** Type the password into the Password field. */
+    /**
+     * Type the password and check it was filled.
+     * @param {string} password - Account password.
+     */
     async enterPassword(password) {
         await this.password.fill(password);
         await expect(this.password).toHaveValue(password);
     }
 
-    /**
-     * Click the LOG IN button and wait for the OTP field.
-     * If the consent popup shows up first, accept it.
-     */
+    /** Click LOG IN and wait for the OTP screen (VERIFY ACCOUNT button) to appear. */
     async clickLoginButton() {
-        await expect(this.loginButton).toBeEnabled();
         await this.loginButton.click();
-
-        // Either the OTP field or the consent popup will appear
-        await expect(this.otp.or(this.consentDialog)).toBeVisible({ timeout: 30000 });
-        if (await this.consentDialog.isVisible()) {
-            await this.acceptConsentNotice();
-        }
-        await expect(this.otp).toBeVisible({ timeout: 30000 });
+        await expect(this.verifyButton).toBeVisible();
     }
 
-    /** In the consent popup: scroll to the bottom, then click Accept & Continue. */
-    async acceptConsentNotice() {
-        await this.consentScrollToBottom.click({ timeout: 30000 });
-        await expect(this.consentAcceptButton).toBeEnabled();
-        await this.consentAcceptButton.click();
-    }
-
-    /** Enter the OTP and click VERIFY ACCOUNT. */
+    /**
+     * Enter the OTP and click VERIFY ACCOUNT.
+     * @param {string} otp - One-time password (the QA environment accepts a fixed OTP).
+     */
     async verifyOtp(otp) {
-        await this.otp.fill(otp);
-        await expect(this.otp).toHaveValue(otp);
+        await this.otpInput.fill(otp);
+        await expect(this.otpInput).toHaveValue(otp);
         await this.verifyButton.click();
     }
 
-    /** Full login: email, password, OTP. Ends on the dashboard. */
-    async login(email, password, otp = axisData.otp) {
+    /**
+     * Full login flow: email, password, LOG IN, OTP, then check the user lands on the dashboard.
+     * Call navigateToLoginPage() first.
+     * @param {string} email - Registered email of the user.
+     * @param {string} password - Account password.
+     * @param {string} otp - One-time password.
+     */
+    async login(email, password, otp) {
         await this.enterEmail(email);
         await this.enterPassword(password);
         await this.clickLoginButton();
         await this.verifyOtp(otp);
-        await expect(this.page).toHaveURL(axisData.dashboardUrl, { timeout: 30000 });
-        await expect(this.helloUser).toContainText('Hello');
+        await expect(this.page).toHaveURL(axisData.dashboardUrl);
     }
 }

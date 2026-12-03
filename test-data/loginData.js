@@ -1,3 +1,4 @@
+// Axis RemitMoney (QA) login data used by tests/02-login.spec.js (CommonJS export).
 const loginData = {
     email: 'alex3998@yopmail.com',
     password: 'Password@1',

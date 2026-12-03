@@ -24,25 +24,36 @@ export class LoginPage {
         await expect(this.loginButton).toBeVisible();
     }
 
-    /** Type the username into the Username field. */
+    /**
+     * Type the username into the Username field and check it was filled.
+     * @param {string} username - Sauce Demo username, e.g. standard_user.
+     */
     async enterUsername(username) {
         await this.username.fill(username);
         await expect(this.username).toHaveValue(username);
     }
 
-    /** Type the password into the Password field. */
+    /**
+     * Type the password into the Password field and check it was filled.
+     * @param {string} password - Account password.
+     */
     async enterPassword(password) {
         await this.password.fill(password);
         await expect(this.password).toHaveValue(password);
     }
 
-    /** Click the Login button. */
+    /** Check the Login button is enabled, then click it. */
     async clickLoginButton() {
         await expect(this.loginButton).toBeEnabled();
         await this.loginButton.click();
     }
 
-    /** Full login: enter username and password, then click Login. */
+    /**
+     * Full login: enter username and password, then click Login.
+     * Call navigateToLoginPage() first. Does not check where the app lands.
+     * @param {string} username - Sauce Demo username.
+     * @param {string} password - Account password.
+     */
     async login(username, password) {
         await this.enterUsername(username);
         await this.enterPassword(password);

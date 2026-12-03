@@ -67,17 +67,26 @@ export class AddToCartPage {
         await this.checkoutButton.click();
     }
 
-    /** Type the first name on the checkout form. */
+    /**
+     * Type the first name on the checkout form.
+     * @param {string} firstName - First name ("" leaves it empty).
+     */
     async enterFirstName(firstName) {
         await this.firstNameInput.fill(firstName);
     }
 
-    /** Type the last name on the checkout form. */
+    /**
+     * Type the last name on the checkout form.
+     * @param {string} lastName - Last name ("" leaves it empty).
+     */
     async enterLastName(lastName) {
         await this.lastNameInput.fill(lastName);
     }
 
-    /** Type the postal code on the checkout form. */
+    /**
+     * Type the postal code on the checkout form.
+     * @param {string} postalCode - Postal code ("" leaves it empty).
+     */
     async enterPostalCode(postalCode) {
         await this.postalCodeInput.fill(postalCode);
     }
@@ -90,6 +99,9 @@ export class AddToCartPage {
     /**
      * Fill the checkout form and click Continue.
      * Pass "" for a field to leave it empty (used for error tests).
+     * @param {string} firstName - First name.
+     * @param {string} lastName - Last name.
+     * @param {string} postalCode - Postal code.
      */
     async fillCheckoutInformation(firstName, lastName, postalCode) {
         await this.enterFirstName(firstName);
@@ -115,7 +127,12 @@ export class AddToCartPage {
         await this.clickCheckout();
     }
 
-    /** Full flow: add product, checkout, fill details and click Finish. */
+    /**
+     * Full flow: add product, checkout, fill details and click Finish.
+     * @param {string} firstName - First name.
+     * @param {string} lastName - Last name.
+     * @param {string} postalCode - Postal code.
+     */
     async completeOrder(firstName, lastName, postalCode) {
         await this.goToCheckoutInformation();
         await this.fillCheckoutInformation(firstName, lastName, postalCode);

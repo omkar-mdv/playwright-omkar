@@ -1,6 +1,13 @@
+/**
+ * Practice: Axis RemitMoney (QA) sign up without page objects.
+ * Registers a random user (Eurozone / Finland), verifies the OTP and checks the success message.
+ */
 const { test, expect } = require('@playwright/test');
 
-// Generate unique test user details
+/**
+ * Build a random name and yopmail email so every run signs up a new user.
+ * @returns {{name: string, email: string}} e.g. { name: 'Alex Smith', email: 'alex4821@yopmail.com' }
+ */
 function generateRandomUser() {
 
     const firstNames = ['Jason', 'Alex', 'David', 'John', 'Michael', 'Daniel'];

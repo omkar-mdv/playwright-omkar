@@ -1,3 +1,7 @@
+/**
+ * Practice: test recorded with Playwright codegen (npx playwright codegen), then split into steps.
+ * OrangeHRM login and logout.
+ */
 const { test, expect } = require('@playwright/test');
 
 test('OrangeHRM Login and Logout', async ({ page }) => {
